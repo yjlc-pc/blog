@@ -1,0 +1,31 @@
+---
+import { siteConfig } from '../site.config'
+const g = siteConfig.giscus
+const configured = Boolean(g.repo && g.repoId && g.category)
+---
+{configured && (
+  <section class="comments" aria-label="评论">
+    <h2 class="mono comments-title">讨论</h2>
+    <div class="giscus" data-repo={g.repo} data-repo-id={g.repoId}
+      data-category={g.category} data-category-id={g.categoryId}
+      data-mapping={g.mapping} data-strict="0" data-reactions-enabled="1"
+      data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme"
+      data-lang="zh-CN" data-loading="lazy"></div>
+    <script is:inline>
+      const s = document.createElement('script')
+      s.src = 'https://giscus.app/client.js'
+      s.async = true
+      s.crossOrigin = 'anonymous'
+      const box = document.currentScript?.previousElementSibling?.dataset
+      if (box?.repo) {
+        for (const k of ['repo','repo-id','category','category-id','mapping','strict','reactions-enabled','emit-metadata','input-position','theme','lang','loading'])
+          s.setAttribute('data-' + k, box[k] || '')
+        document.currentScript?.previousElementSibling?.append(s)
+      }
+    </script>
+  </section>
+)}
+<style>
+  .comments { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .comments-title { color: var(--slate); font-size: 0.8rem; letter-spacing: 0.12em; }
+</style>

@@ -1,0 +1,32 @@
+---
+import { formatDate } from '../lib/entry'
+import type { Entry } from '../lib/entry'
+interface Props { prev?: Entry; next?: Entry }
+const { prev, next } = Astro.props
+---
+<nav class="prevnext mono" aria-label="上一篇下一篇">
+  {next ? (
+    <a class="pn pn-next" href={`/posts/${next.slug}`}>
+      <span class="pn-label">下一篇</span>
+      <span class="pn-title">{next.title}</span>
+      <span class="pn-date">{formatDate(next.date)}</span>
+    </a>
+  ) : <span></span>}
+  {prev ? (
+    <a class="pn pn-prev" href={`/posts/${prev.slug}`}>
+      <span class="pn-label">上一篇</span>
+      <span class="pn-title">{prev.title}</span>
+      <span class="pn-date">{formatDate(prev.date)}</span>
+    </a>
+  ) : <span></span>}
+</nav>
+<style>
+  .prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .pn { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; padding: 0.75rem; border: 1px solid var(--rule); border-radius: 6px; }
+  .pn:hover { border-color: var(--log-red); }
+  .pn-label { color: var(--slate); font-size: 0.7rem; }
+  .pn-title { font-family: var(--font-display); font-weight: 500; }
+  .pn-date { color: var(--slate); font-size: 0.7rem; }
+  .pn-prev { text-align: right; }
+  @media (max-width: 640px) { .prevnext { grid-template-columns: 1fr; } .pn-prev { text-align: left; } }
+</style>
