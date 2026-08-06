@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+<BaseLayout title="ENTRY NOT FOUND">
+  <section class="notfound">
+    <p class="mono">ERROR — ENTRY NOT FOUND</p>
+    <h1 class="mono">404</h1>
+    <p class="notfound-msg">这份日志条目不存在，或已被撕掉。</p>
+    <a class="mono back" href="/">← 返回总账</a>
+  </section>
+</BaseLayout>
+<style>
+  .notfound { text-align: center; padding: 4rem 0; }
+  .notfound .mono:first-child { color: var(--log-red); }
+  .notfound h1 { font-size: 5rem; margin: 0.5rem 0; letter-spacing: 0.1em; }
+  .notfound-msg { color: var(--slate); }
+  .back { display: inline-block; margin-top: 1.5rem; color: var(--ink); text-underline-offset: 4px; }
+</style>
