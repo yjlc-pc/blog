@@ -4,3 +4,5 @@ dist/
 .superpowers/
 .env
 .env.*
+.keystatic/
+.wrangler/
