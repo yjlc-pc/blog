@@ -31,3 +31,21 @@ export function readingTimeMinutes(markdown: string): number {
   const words = Math.ceil(latin / 5) + cjk
   return Math.max(1, Math.round(words / CJK_PER_MINUTE))
 }
+
+export async function getEntries(): Promise<Entry[]> {
+  const { getCollection } = await import('astro:content')
+  const posts = await getCollection('posts')
+  return posts
+    .filter((p) => !p.data.draft)
+    .map((p) => ({
+      slug: p.id,
+      title: p.data.title,
+      date: p.data.date,
+      category: p.data.category,
+      tags: p.data.tags,
+      description: p.data.description,
+      draft: p.data.draft,
+      readingMinutes: readingTimeMinutes(p.body ?? ''),
+    }))
+    .sort((a, b) => b.date.getTime() - a.date.getTime())
+}
