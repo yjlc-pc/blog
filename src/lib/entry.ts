@@ -1,3 +1,5 @@
+import { getCollection } from 'astro:content'
+
 export interface Entry {
   slug: string
   title: string
@@ -30,4 +32,20 @@ export function readingTimeMinutes(markdown: string): number {
   const latin = plain.replace(/[\u4e00-\u9fff\s]/g, '').length
   const words = Math.ceil(latin / 5) + cjk
   return Math.max(1, Math.round(words / CJK_PER_MINUTE))
+}
+
+export async function getEntries(): Promise<Entry[]> {
+  const posts = await getCollection('posts', ({ data }) => !data.draft)
+  return posts
+    .map((p) => ({
+      slug: p.id,
+      title: p.data.title,
+      date: p.data.date,
+      category: p.data.category,
+      tags: p.data.tags,
+      description: p.data.description,
+      draft: p.data.draft,
+      readingMinutes: readingTimeMinutes(p.body ?? ''),
+    }))
+    .sort((a, b) => b.date.getTime() - a.date.getTime())
 }

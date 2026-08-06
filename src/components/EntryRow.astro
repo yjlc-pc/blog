@@ -1,0 +1,39 @@
+---
+import { formatDate, formatEntryNumber } from '../lib/entry'
+import type { Entry } from '../lib/entry'
+interface Props { entry: Entry; index: number; total: number }
+const { entry, index, total } = Astro.props
+const num = formatEntryNumber(index, total)
+const cat = entry.category === 'tech' ? '技术' : '生活'
+---
+<article class="entry-row">
+  <span class="entry-no mono" aria-hidden="true">{{ num }}</span>
+  <time class="entry-date mono" datetime={entry.date.toISOString()}>{formatDate(entry.date)}</time>
+  <div class="entry-main">
+    <a class="entry-title" href={`/posts/${entry.slug}`}>{entry.title}</a>
+    {entry.description && <p class="entry-desc">{entry.description}</p>}
+  </div>
+  <span class="entry-cat" title={cat}>
+    <span class="cat-dot" aria-hidden="true"></span><span class="mono">{cat}</span>
+  </span>
+</article>
+<style>
+  .entry-row {
+    display: grid;
+    grid-template-columns: 4.5rem 6.5rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .entry-no, .entry-date { color: var(--slate); font-size: 0.75rem; }
+  .entry-title { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; text-decoration: none; }
+  .entry-title:hover { color: var(--log-red); }
+  .entry-desc { margin: 0.3rem 0 0; color: var(--slate); font-size: 0.92rem; }
+  .entry-cat { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--slate); }
+  .cat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--log-red); }
+  @media (max-width: 720px) {
+    .entry-row { grid-template-columns: 3.5rem 5.5rem 1fr; }
+    .entry-cat { grid-column: 2 / 4; }
+  }
+</style>

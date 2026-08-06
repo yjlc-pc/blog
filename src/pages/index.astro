@@ -1,6 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import EntryList from '../components/EntryList.astro'
+import { getEntries } from '../lib/entry'
+const entries = await getEntries()
 ---
 <BaseLayout>
-  <h1>临时首页</h1>
+  <section class="hero">
+    <p class="mono hero-kicker">LOG 001 — 持续更新</p>
+    <h1>野外工程日志</h1>
+    <p class="hero-sub">技术折腾与日常随笔，一条一条记在这里。</p>
+  </section>
+  <EntryList entries={entries} />
+  <p class="ledger-foot mono"><a href="/archive">查看全部条目 →</a></p>
 </BaseLayout>
+<style>
+  .hero { padding: 1rem 0 2.5rem; }
+  .hero-kicker { color: var(--log-red); margin: 0 0 0.5rem; }
+  .hero h1 { font-family: var(--font-display); font-size: 2.4rem; margin: 0 0 0.5rem; }
+  .hero-sub { color: var(--slate); margin: 0; }
+  .ledger-foot { padding-top: 1.5rem; color: var(--slate); }
+  .ledger-foot a { color: var(--slate); text-underline-offset: 4px; }
+  .ledger-foot a:hover { color: var(--log-red); }
+</style>
