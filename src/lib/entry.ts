@@ -1,5 +1,3 @@
-import { getCollection } from 'astro:content'
-
 export interface Entry {
   slug: string
   title: string
@@ -35,6 +33,7 @@ export function readingTimeMinutes(markdown: string): number {
 }
 
 export async function getEntries(): Promise<Entry[]> {
+  const { getCollection } = await import('astro:content')
   const posts = await getCollection('posts', ({ data }) => !data.draft)
   return posts
     .map((p) => ({
