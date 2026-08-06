@@ -1,0 +1,41 @@
+---
+---
+<button class="search-btn mono" data-search-open type="button">搜索 <kbd>⌘K</kbd></button>
+<div class="search-mask" data-search-mask hidden></div>
+<div class="search-panel" data-search-panel hidden role="dialog" aria-label="搜索" aria-modal="true">
+  <div id="search-widget"></div>
+</div>
+<script>
+  import { PagefindUI } from '@pagefind/default-ui'
+  import '@pagefind/default-ui/css/ui.css'
+  let ui: PagefindUI | null = null
+  let visible = false
+  const panel = document.querySelector<HTMLElement>('[data-search-panel]')
+  const mask = document.querySelector<HTMLElement>('[data-search-mask]')
+  function show() {
+    visible = true
+    panel!.hidden = false
+    mask!.hidden = false
+    document.body.style.overflow = 'hidden'
+    if (!ui) {
+      ui = new PagefindUI({ element: '#search-widget', showSubResults: true, translations: { placeholder: '搜索条目…' } })
+    }
+    ;(panel!.querySelector('input') as HTMLInputElement)?.focus()
+  }
+  function hide() { visible = false; panel!.hidden = true; mask!.hidden = true; document.body.style.overflow = '' }
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-search-open]')) show()
+    if ((e.target as HTMLElement).closest('[data-search-mask]')) hide()
+  })
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); visible ? hide() : show() }
+    if (e.key === 'Escape') hide()
+  })
+</script>
+<style>
+  .search-btn { background: none; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); padding: 0.3rem 0.6rem; cursor: pointer; }
+  .search-btn:hover { border-color: var(--log-red); color: var(--log-red); }
+  .search-btn kbd { font-family: var(--font-mono); font-size: 0.7em; color: var(--slate); }
+  .search-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 40; }
+  .search-panel { position: fixed; top: 12vh; left: 50%; transform: translateX(-50%); width: min(34rem, 92vw); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.35); padding: 1rem 1.2rem; z-index: 50; }
+</style>
