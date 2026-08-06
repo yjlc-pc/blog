@@ -1,0 +1,22 @@
+---
+---
+<span class="log-stamp" aria-hidden="true">LOG</span>
+<style>
+  .log-stamp {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--log-red);
+    border: 3px double var(--log-red);
+    border-radius: 6px;
+    padding: 0.15em 0.55em 0.15em 0.75em;
+    transform: rotate(-4deg);
+    animation: stamp-in 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  @keyframes stamp-in {
+    from { transform: rotate(-8deg) scale(1.8); opacity: 0; }
+    to { transform: rotate(-4deg) scale(1); opacity: 1; }
+  }
+</style>

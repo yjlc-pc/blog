@@ -1,0 +1,50 @@
+---
+import '../styles/global.css'
+import '@fontsource/space-grotesk/400.css'
+import '@fontsource/space-grotesk/500.css'
+import '@fontsource/space-grotesk/700.css'
+import '@fontsource/source-serif-4/400.css'
+import '@fontsource/source-serif-4/600.css'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/700.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { siteConfig } from '../site.config'
+
+interface Props { title?: string; description?: string }
+const { title, description = siteConfig.description } = Astro.props
+const pageTitle = title ? `${title} · ${siteConfig.title}` : siteConfig.title
+---
+<!doctype html>
+<html lang={siteConfig.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c03a2b'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' font-weight='bold' fill='%23f6f5f1' text-anchor='middle'%3ELOG%3C/text%3E%3C/svg%3E" />
+    <script is:inline>
+      ;(() => {
+        const t = localStorage.getItem('theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main class="site-main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+<style is:global>
+  .site-main {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+</style>

@@ -1,0 +1,44 @@
+:root {
+  --paper: #f6f5f1;
+  --ink: #23262b;
+  --slate: #5c636e;
+  --rule: #dfdcd4;
+  --log-red: #c03a2b;
+  --accent-bg: #edeae2;
+  --font-display: 'Space Grotesk', 'Noto Serif SC', sans-serif;
+  --font-body: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', 'Microsoft YaHei', serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans Mono CJK SC', monospace;
+  --measure: 42rem;
+  --maxw: 62rem;
+}
+html.dark {
+  --paper: #1a1c21;
+  --ink: #e6e4df;
+  --slate: #9ba1aa;
+  --rule: #2c2f36;
+  --accent-bg: #23262b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.grid-paper {
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--log-red); outline-offset: 2px; }
+::selection { background: var(--log-red); color: var(--paper); }
+.mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
