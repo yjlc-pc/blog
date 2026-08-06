@@ -1,0 +1,27 @@
+---
+import EntryRow from './EntryRow.astro'
+import type { Entry } from '../lib/entry'
+interface Props { entries: Entry[] }
+const { entries } = Astro.props
+const total = entries.length
+---
+<div class="ledger">
+  <div class="ledger-head mono" aria-hidden="true">
+    <span>NO.</span><span>DATE</span><span>TITLE</span><span>CAT</span>
+  </div>
+  {entries.map((entry, i) => <EntryRow entry={entry} index={i} total={total} />)}
+</div>
+<style>
+  .ledger-head {
+    display: grid;
+    grid-template-columns: 4.5rem 6.5rem 1fr auto;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid var(--ink);
+    color: var(--slate);
+    font-size: 0.7rem;
+  }
+  @media (max-width: 720px) {
+    .ledger-head { display: none; }
+  }
+</style>
