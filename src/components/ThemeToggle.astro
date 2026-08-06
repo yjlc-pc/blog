@@ -1,0 +1,23 @@
+---
+---
+<button class="theme-toggle mono" data-theme-toggle type="button" aria-label="切换明暗主题">主题</button>
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-theme-toggle]')
+    if (!btn) return
+    const dark = document.documentElement.classList.toggle('dark')
+    localStorage.setItem('theme', dark ? 'dark' : 'light')
+    btn.textContent = dark ? '暗色' : '亮色'
+  })
+</script>
+<style>
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    color: var(--ink);
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--log-red); color: var(--log-red); }
+</style>

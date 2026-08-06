@@ -1,0 +1,42 @@
+---
+import LogStamp from './LogStamp.astro'
+import ThemeToggle from './ThemeToggle.astro'
+import { siteConfig } from '../site.config'
+---
+<header class="site-header">
+  <div class="grid-paper"></div>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="回到首页">
+      <LogStamp />
+      <span class="brand-title mono">{siteConfig.titleEn}</span>
+    </a>
+    <nav class="nav mono" aria-label="主导航">
+      <a href="/">日志</a>
+      <a href="/archive">归档</a>
+      <a href="/tags">标签</a>
+      <a href="/about">关于</a>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+<style>
+  .site-header { position: relative; border-bottom: 1px solid var(--rule); }
+  .site-header .grid-paper {
+    position: absolute; inset: 0; opacity: 0.5; pointer-events: none;
+  }
+  .header-inner {
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    max-width: var(--maxw); margin: 0 auto; padding: 1rem 1.5rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .brand-title { font-weight: 700; color: var(--ink); }
+  .nav { display: flex; gap: 1.25rem; }
+  .nav a { text-decoration: none; color: var(--slate); padding: 0.25rem 0; }
+  .nav a:hover { color: var(--log-red); }
+  .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 640px) {
+    .nav { gap: 0.75rem; }
+    .brand-title { display: none; }
+  }
+</style>
