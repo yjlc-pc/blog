@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { siteConfig } from '../site.config'
+const specs = [
+  ['型号', siteConfig.author],
+  ['产地', '某地'],
+  ['主要用途', '写代码、写随笔、折腾 Linux'],
+  ['正在做', '本地语音助手 · Fluent 风格 GRUB 主题'],
+  ['联系方式', '通过 GitHub 或评论区'],
+]
+---
+<BaseLayout title="关于">
+  <h1 class="page-title">关于</h1>
+  <div class="prose">
+    <p>这是 {siteConfig.author} 的日志本。技术文章是修出来的，生活随笔是过出来的，都值得记一笔。</p>
+  </div>
+  <table class="spec">
+    <caption class="mono">SPEC SHEET</caption>
+    <tbody>
+      {specs.map(([k, v]) => (
+        <tr><th class="mono" scope="row">{k}</th><td>{v}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</BaseLayout>
+<style>
+  .page-title { font-family: var(--font-display); font-size: 2.2rem; margin: 0 0 1.2rem; }
+  .spec { width: 100%; max-width: var(--measure); border-collapse: collapse; margin-top: 2rem; }
+  .spec caption { text-align: left; color: var(--log-red); font-size: 0.75rem; padding-bottom: 0.5rem; }
+  .spec th, .spec td { text-align: left; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+  .spec th { width: 8rem; color: var(--slate); font-size: 0.75rem; font-weight: 400; }
+</style>

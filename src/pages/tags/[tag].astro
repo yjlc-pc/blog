@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import EntryList from '../../components/EntryList.astro'
+import { getEntries } from '../../lib/entry'
+export async function getStaticPaths() {
+  const entries = await getEntries()
+  const tags = new Set(entries.flatMap((e) => e.tags))
+  return [...tags].map((tag) => ({ params: { tag } }))
+}
+const { tag } = Astro.params
+const entries = (await getEntries()).filter((e) => e.tags.includes(tag!))
+---
+<BaseLayout title={`#${tag}`}>
+  <h1 class="page-title mono">#{tag}</h1>
+  <p class="mono tag-note">共 {entries.length} 条</p>
+  <EntryList entries={entries} />
+</BaseLayout>
+<style>
+  .page-title { font-size: 1.8rem; margin: 0 0 0.5rem; }
+  .tag-note { color: var(--slate); font-size: 0.75rem; margin-bottom: 2rem; }
+</style>

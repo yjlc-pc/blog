@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { getEntries } from '../../lib/entry'
+import { aggregateTags } from '../../lib/tags'
+const entries = await getEntries()
+const tags = aggregateTags(entries)
+---
+<BaseLayout title="标签">
+  <h1 class="page-title">标签</h1>
+  <p class="mono tag-count">共 {tags.length} 个标签</p>
+  <ul class="tag-cloud">
+    {tags.map(({ tag, count }) => (
+      <li>
+        <a href={`/tags/${encodeURIComponent(tag)}`} class="mono">
+          #{tag} <span class="tag-count">({count})</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+<style>
+  .page-title { font-family: var(--font-display); font-size: 2.2rem; margin: 0 0 0.5rem; }
+  .tag-count { color: var(--slate); font-size: 0.75rem; }
+  .tag-cloud { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .tag-cloud li { border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.9rem; }
+  .tag-cloud a { text-decoration: none; font-size: 0.8rem; }
+  .tag-cloud a:hover { color: var(--log-red); }
+  .tag-cloud .tag-count { color: var(--slate); }
+</style>
